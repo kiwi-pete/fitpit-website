@@ -64,13 +64,15 @@ async function sb(path, { method = 'GET', body, repr = false } = {}) {
 }
 
 // ---- term -> subscription tier mapping -------------------------------------
-// The wizard offers: "1 Month ($85 USD)", "3 Months ($230 USD)",
+// The wizard offers: "2 Weeks ($50 USD)", "1 Month ($85 USD)", "3 Months ($230 USD)",
 // "6 Months ($365 USD)", "1 Year ($605 USD)". These map to the shared
 // settings.subscriptionTiers ids ("1".."4"). `months` is the real purchased
 // duration taken from the wizard label (the ops app's "Yearly Pass" tier has
 // durationMonths:1 in settings — a latent data quirk — so we trust the label
 // for the customer's actual term and use the tier only for name/price snapshot).
 const TERM_MAP = [
+  // The 2-week pass is the app's "2 Weeks" tier (durationWeeks: 2).
+  { re: /(2|two)\s*weeks?/i, tierId: 'tier-1786530548804', months: 0.5 },
   { re: /(year|annual|12\s*month)/i, tierId: '4', months: 12 },
   { re: /6\s*month/i, tierId: '3', months: 6 },
   { re: /3\s*month/i, tierId: '2', months: 3 },
