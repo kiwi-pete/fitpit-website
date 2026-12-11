@@ -129,7 +129,7 @@
         <p class="section-label reveal" data-edit="passes.label">Passes & Prices</p>
         <h2 class="section-title reveal reveal-delay-1"><span data-edit="passes.title.pre">Flexible </span><span class="accent-text" data-edit="passes.title.accent">Membership</span><span data-edit="passes.title.post"> Options</span></h2>
         <p class="section-subtitle reveal reveal-delay-2" data-edit="passes.subtitle">Whether you're visiting for a day or committing for the year, we've got a pass that fits your lifestyle.</p>
-        <p class="section-subtitle reveal reveal-delay-2" style="font-size: var(--text-sm); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: var(--space-xs);" data-edit="passes.currencyNote">All Prices in USD</p>
+        <p class="section-subtitle reveal reveal-delay-2" style="font-size: var(--text-sm); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: var(--space-xs);" data-edit="passes.currencyNote">Prices in USD or TSH</p>
         <p class="reveal reveal-delay-2" style="margin-top: var(--space-sm);"><a href="/join" class="btn btn-primary signup-btn" data-edit="passes.btn.signup">Sign Up</a></p>
       </div>
 
@@ -153,6 +153,7 @@
         <div class="pricing-card reveal">
           <h3 data-edit="passes.daily.name">Daily Pass</h3>
           <div class="price" data-edit="passes.daily.price">$10</div>
+          <div class="price-tsh-line" data-edit="passes.daily.tsh">25,000 TSH</div>
           <div class="price-period" data-edit="passes.daily.period">per visit</div>
           <a href="#sunday" class="daily-sunday-note" data-edit="passes.daily.sunday">Sundays: just $5 all day</a>
           <ul class="pricing-features">
@@ -164,11 +165,27 @@
           <button id="open-daily-pass-modal" class="btn btn-primary" data-edit="passes.daily.btn">Learn More</button>
         </div>
 
+        <!-- 2 Weeks Pass -->
+        <div class="pricing-card reveal reveal-delay-1">
+          <h3 data-edit="passes.w2.name">2 Weeks</h3>
+          <div class="price" data-edit="passes.w2.price">$50</div>
+          <div class="price-tsh-line" data-edit="passes.w2.tsh">135,000 TSH</div>
+          <div class="price-period" data-edit="passes.w2.period">for 2 weeks</div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.w2.feat0">Unlimited gym access</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.w2.feat1">All group classes</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.w2.feat2">Member discounts</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.w2.feat3">Perfect for a short stay</span></li>
+          </ul>
+          <button class="btn btn-outline join-btn" data-pass="2 Weeks ($50 USD)" data-edit="passes.w2.btn">Join</button>
+        </div>
+
         <!-- Monthly Pass (Featured) -->
         <div class="pricing-card featured reveal reveal-delay-1">
           <div class="pricing-badge" data-edit="passes.monthly.badge">Most Popular</div>
           <h3 data-edit="passes.monthly.name">Monthly Pass</h3>
           <div class="price" data-edit="passes.monthly.price">$85</div>
+          <div class="price-tsh-line" data-edit="passes.monthly.tsh">230,000 TSH</div>
           <div class="price-period" data-edit="passes.monthly.period">per month</div>
           <ul class="pricing-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.monthly.feat0">Unlimited gym access</span></li>
@@ -183,6 +200,7 @@
         <div class="pricing-card reveal reveal-delay-2">
           <h3 data-edit="passes.m3.name">3 Months</h3>
           <div class="price" data-edit="passes.m3.price">$230</div>
+          <div class="price-tsh-line" data-edit="passes.m3.tsh">620,000 TSH</div>
           <div class="price-period" data-edit="passes.m3.period">for 3 months</div>
           <ul class="pricing-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.m3.feat0">Unlimited gym access</span></li>
@@ -197,6 +215,7 @@
         <div class="pricing-card reveal reveal-delay-3">
           <h3 data-edit="passes.m6.name">6 Months</h3>
           <div class="price" data-edit="passes.m6.price">$365</div>
+          <div class="price-tsh-line" data-edit="passes.m6.tsh">985,000 TSH</div>
           <div class="price-period" data-edit="passes.m6.period">for 6 months</div>
           <ul class="pricing-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.m6.feat0">Unlimited gym access</span></li>
@@ -211,6 +230,7 @@
         <div class="pricing-card one-year reveal reveal-delay-4">
           <h3 data-edit="passes.year.name">One Year Pass</h3>
           <div class="price" data-edit="passes.year.price">$605</div>
+          <div class="price-tsh-line" data-edit="passes.year.tsh">1,630,000 TSH</div>
           <div class="price-period" data-edit="passes.year.period">per year</div>
           <ul class="pricing-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-edit="passes.year.feat0">Unlimited everything</span></li>
@@ -992,10 +1012,11 @@
           <div class="form-group">
             <label for="wizard-membership-term">Membership Term *</label>
             <select id="wizard-membership-term" name="membership_term" required>
-              <option value="1 Month ($85 USD)">1 Month ($85 USD)</option>
-              <option value="3 Months ($230 USD)">3 Months ($230 USD)</option>
-              <option value="6 Months ($365 USD)">6 Months ($365 USD)</option>
-              <option value="1 Year ($605 USD)">1 Year ($605 USD)</option>
+              <option value="2 Weeks ($50 USD)">2 Weeks ($50 USD / 135,000 TSH)</option>
+              <option value="1 Month ($85 USD)" selected>1 Month ($85 USD / 230,000 TSH)</option>
+              <option value="3 Months ($230 USD)">3 Months ($230 USD / 620,000 TSH)</option>
+              <option value="6 Months ($365 USD)">6 Months ($365 USD / 985,000 TSH)</option>
+              <option value="1 Year ($605 USD)">1 Year ($605 USD / 1,630,000 TSH)</option>
             </select>
             <div class="error-msg"></div>
           </div>
