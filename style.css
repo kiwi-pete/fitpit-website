@@ -3256,6 +3256,19 @@ button {
 }
 
 /* Date Input Customizations */
+/* iPhones give a native date box its own size, ignoring the width and height above, so it
+   ran off the right edge of the form. Dropping the native look makes it fit. */
+.form-group input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form-group input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
 .form-group input[type="date"]::-webkit-calendar-picker-indicator {
   /* Tint the native calendar icon toward the purple accent */
   filter: invert(52%) sepia(58%) saturate(1200%) hue-rotate(218deg) brightness(101%);
