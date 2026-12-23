@@ -572,16 +572,34 @@ let homepageSigPad = null;
 let homepageSigMode = 'draw';
 
 // --- Shared Helpers ---
+// A membership may be signed up for after it began, by up to this many days.
+const START_DATE_MAX_DAYS_BACK = 14;
+
+// The date `daysAgo` days before today on the member's own calendar, as YYYY-MM-DD
+// (the format of a date input's value, so the two compare as plain strings).
+const localDateStr = (daysAgo = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${mm}-${dd}`;
+};
+
+// What is wrong with a chosen start date, or '' if it is fine.
+const startDateProblem = (value) => {
+  if (!value) return 'Start date is required.';
+  if (value < localDateStr(START_DATE_MAX_DAYS_BACK)) {
+    return 'Start date cannot be more than 2 weeks in the past.';
+  }
+  return '';
+};
+
 const setDatesForElement = (startInput, signingInput) => {
   const today = new Date();
-  const yyyy = today.getFullYear();
-  const mm = String(today.getMonth() + 1).padStart(2, '0');
-  const dd = String(today.getDate()).padStart(2, '0');
-  const todayStr = `${yyyy}-${mm}-${dd}`;
-  
+
   if (startInput) {
-    startInput.value = todayStr;
-    startInput.min = todayStr;
+    startInput.value = localDateStr();
+    startInput.min = localDateStr(START_DATE_MAX_DAYS_BACK);
   }
   
   if (signingInput) {
@@ -815,19 +833,10 @@ if (agreementModal) {
     document.querySelectorAll(`.wizard-step[data-step="${step}"] .error-msg`).forEach(el => el.textContent = '');
     
     if (step === 1) {
-      const startDateVal = startDateInput.value;
-      if (!startDateVal) {
-        markInvalid(startDateInput, 'Start date is required.');
+      const problem = startDateProblem(startDateInput.value);
+      if (problem) {
+        markInvalid(startDateInput, problem);
         isValid = false;
-      } else {
-        const today = new Date();
-        today.setHours(0,0,0,0);
-        const selectedDate = new Date(startDateVal);
-        selectedDate.setHours(0,0,0,0);
-        if (selectedDate < today) {
-          markInvalid(startDateInput, 'Start date cannot be in the past.');
-          isValid = false;
-        }
       }
     }
     
@@ -1341,19 +1350,10 @@ if (homepageForm) {
       isValid = false;
     }
     
-    const startDateVal = homepageStartDateInput.value;
-    if (!startDateVal) {
-      markHomepageInvalid(homepageStartDateInput, 'Start date is required.');
+    const startProblem = startDateProblem(homepageStartDateInput.value);
+    if (startProblem) {
+      markHomepageInvalid(homepageStartDateInput, startProblem);
       isValid = false;
-    } else {
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      const selectedDate = new Date(startDateVal);
-      selectedDate.setHours(0,0,0,0);
-      if (selectedDate < today) {
-        markHomepageInvalid(homepageStartDateInput, 'Start date cannot be in the past.');
-        isValid = false;
-      }
     }
     
     if (!homepageUploadedFileBase64) {
