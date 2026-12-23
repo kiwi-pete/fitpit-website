@@ -20,8 +20,10 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <!-- Home screen icon. Phones cache it: bump ?v= whenever the artwork changes. -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <meta name="apple-mobile-web-app-title" content="Fit Pit" />
+  <link rel="manifest" href="/site.webmanifest?v=2" />
 
   <!-- Fonts: preconnect + a single combined request in <head> so they don't
        sit behind a CSS @import chain (faster first text paint). -->
